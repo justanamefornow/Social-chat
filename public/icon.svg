@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="folioBg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A1B22" />
+      <stop offset="100%" stop-color="#0E0E12" />
+    </linearGradient>
+    <linearGradient id="folioAccent" x1="120" y1="100" x2="392" y2="412" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#folioBg)" />
+  <rect x="24" y="24" width="464" height="464" rx="92" stroke="#2B2C38" stroke-width="6" />
+  <!-- Geometric Folio Monogram -->
+  <rect x="132" y="112" width="248" height="288" rx="34" fill="#171820" stroke="#2F3142" stroke-width="8" />
+  <rect x="172" y="156" width="168" height="36" rx="14" fill="url(#folioAccent)" />
+  <rect x="172" y="220" width="124" height="32" rx="12" fill="#ECECEF" />
+  <rect x="172" y="278" width="90" height="28" rx="11" fill="#7D8196" />
+  <circle cx="322" cy="318" r="24" fill="#3B82F6" />
+</svg>

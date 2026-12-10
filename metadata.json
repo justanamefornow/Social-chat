@@ -1,0 +1,6 @@
+{
+  "name": "Folio OS",
+  "description": "Local-first, offline-capable, Markdown-native personal operating system with atomic blocks, relational databases, Formulas 2.0, automations, and single-file HTML export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

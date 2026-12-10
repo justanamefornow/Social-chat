@@ -1,0 +1,204 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+
+  /* Light Mode Surface Tokens */
+  --surface-rail: #f3f3f5;
+  --surface-canvas: #ffffff;
+  --surface-sidebar: #fbfbfa;
+  --surface-elevated: #ffffff;
+  --surface-hover: #f2f2f5;
+  --border-hairline: #e5e5ea;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f7;
+  --bg-hover: #ebebef;
+  --border-subtle: #e5e5ea;
+  --border-strong: #d4d4dc;
+  --text-primary: #17171a;
+  --text-secondary: #52525b;
+  --text-muted: #8a8a96;
+}
+
+.dark {
+  color-scheme: dark;
+  /* Matte Obsidian Dark Mode Token System (slightly darker than Notion #191919) */
+  --surface-rail: #0B0B0D;
+  --surface-canvas: #111113;
+  --surface-sidebar: #151518;
+  --surface-elevated: #1C1C20;
+  --surface-hover: #232329;
+  --border-hairline: #27272E;
+  --bg-primary: #111113;
+  --bg-secondary: #18181D;
+  --bg-hover: #232329;
+  --border-subtle: #27272E;
+  --border-strong: #363642;
+  --text-primary: #ECECEF;
+  --text-secondary: #9A9AA6;
+  --text-muted: #666672;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .dark input,
+  .dark textarea,
+  .dark select {
+    color-scheme: dark;
+  }
+
+  .dark ::selection {
+    background-color: rgba(59, 130, 246, 0.34);
+    color: #ECECEF;
+  }
+}
+
+/* Page font style presets */
+.font-page-sans {
+  font-family: 'Plus Jakarta Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+.font-page-serif {
+  font-family: 'Newsreader', 'Iowan Old Style', Georgia, Cambria, serif;
+}
+.font-page-mono {
+  font-family: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* Editable block placeholder */
+.block-editable:empty::before {
+  content: attr(data-placeholder);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.block-editable:focus {
+  outline: none;
+}
+
+/* 10-color Notion Palette: Text Colors (Light + Matte Obsidian Dark) */
+.blk-text-default { color: inherit; }
+.blk-text-gray { color: #71717a; }
+.blk-text-brown { color: #9a5b3c; }
+.blk-text-orange { color: #c25e18; }
+.blk-text-yellow { color: #b58105; }
+.blk-text-green { color: #2b7a4b; }
+.blk-text-blue { color: #1f64b5; }
+.blk-text-purple { color: #7444b5; }
+.blk-text-pink { color: #b83276; }
+.blk-text-red { color: #c23333; }
+
+.dark .blk-text-default { color: #ECECEF; }
+.dark .blk-text-gray { color: #9A9AA6; }
+.dark .blk-text-brown { color: #C79A82; }
+.dark .blk-text-orange { color: #E29B65; }
+.dark .blk-text-yellow { color: #DEC16B; }
+.dark .blk-text-green { color: #6FC293; }
+.dark .blk-text-blue { color: #7CB2ED; }
+.dark .blk-text-purple { color: #B494E8; }
+.dark .blk-text-pink { color: #DF8CB4; }
+.dark .blk-text-red { color: #E58181; }
+
+/* 10-color Notion Palette: Background Highlights (Light + Deep Desaturated Matte Obsidian Dark) */
+.blk-bg-default { background-color: transparent; }
+.blk-bg-gray { background-color: #f1f1f3; }
+.blk-bg-brown { background-color: #f4ece6; }
+.blk-bg-orange { background-color: #fbf0e4; }
+.blk-bg-yellow { background-color: #fbf5d9; }
+.blk-bg-green { background-color: #eaf5ee; }
+.blk-bg-blue { background-color: #e9f2fc; }
+.blk-bg-purple { background-color: #f2ecfa; }
+.blk-bg-pink { background-color: #faebf3; }
+.blk-bg-red { background-color: #fcebeb; }
+
+.dark .blk-bg-default { background-color: transparent; }
+.dark .blk-bg-gray { background-color: #1F1F24; }
+.dark .blk-bg-brown { background-color: #241D1A; }
+.dark .blk-bg-orange { background-color: #271E16; }
+.dark .blk-bg-yellow { background-color: #252216; }
+.dark .blk-bg-green { background-color: #16231C; }
+.dark .blk-bg-blue { background-color: #161F2B; }
+.dark .blk-bg-purple { background-color: #201A2B; }
+.dark .blk-bg-pink { background-color: #271921; }
+.dark .blk-bg-red { background-color: #28181A; }
+
+/* Subtle Obsidian Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 130, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 120, 130, 0.48);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #27272E;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #363640;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Floating Voice Reaction Burst Animation */
+@keyframes emoji-float-up {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.7);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.1);
+  }
+  80% {
+    opacity: 0.95;
+    transform: translateY(-165px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-230px) scale(0.85);
+  }
+}
+
+.animate-emoji-float {
+  animation: emoji-float-up 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Print Styles for clean PDF Export */
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    overflow: visible !important;
+    height: auto !important;
+  }
+}
